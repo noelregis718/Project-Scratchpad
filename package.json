@@ -1,0 +1,127 @@
+{
+    "name": "project-scratchpad",
+    "displayName": "Project Scratchpad",
+    "description": "Simple Public and Private notes for your VS Code projects.",
+    "version": "1.0.3",
+    "publisher": "noel-regis",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/noelregis718/Project-Scratchpad.git"
+    },
+    "icon": "icon.png",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "project-scratchpad-explorer",
+                    "title": "Scratchpads",
+                    "icon": "$(edit)"
+                }
+            ]
+        },
+        "views": {
+            "project-scratchpad-explorer": [
+                {
+                    "id": "scratchpadExplorer",
+                    "name": "Your Scratchpads",
+                    "icon": "$(note)"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "project-scratchpad.openPublic",
+                "title": "Scratchpad: Open Public (Project)",
+                "category": "Scratchpad"
+            },
+            {
+                "command": "project-scratchpad.openPrivate",
+                "title": "Scratchpad: Open Private (Global)",
+                "category": "Scratchpad"
+            },
+            {
+                "command": "project-scratchpad.showMenu",
+                "title": "Scratchpad: Show Menu",
+                "category": "Scratchpad"
+            },
+            {
+                "command": "project-scratchpad.sendToPublic",
+                "title": "Scratchpad: Send Selection to Public",
+                "category": "Scratchpad"
+            },
+            {
+                "command": "project-scratchpad.sendToPrivate",
+                "title": "Scratchpad: Send Selection to Private",
+                "category": "Scratchpad"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "project-scratchpad.openPublic",
+                "key": "ctrl+alt+p",
+                "mac": "cmd+alt+p"
+            },
+            {
+                "command": "project-scratchpad.openPrivate",
+                "key": "ctrl+alt+g",
+                "mac": "cmd+alt+g"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "project-scratchpad.openPublic"
+                },
+                {
+                    "command": "project-scratchpad.openPrivate"
+                },
+                {
+                    "command": "project-scratchpad.sendToPublic",
+                    "when": "editorHasSelection"
+                },
+                {
+                    "command": "project-scratchpad.sendToPrivate",
+                    "when": "editorHasSelection"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "project-scratchpad.sendToPublic",
+                    "group": "navigation@100",
+                    "when": "editorHasSelection"
+                },
+                {
+                    "command": "project-scratchpad.sendToPrivate",
+                    "group": "navigation@101",
+                    "when": "editorHasSelection"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.80.0",
+        "@types/node": "20.x",
+        "typescript": "^5.1.3",
+        "eslint": "^8.41.0",
+        "@typescript-eslint/parser": "^5.59.7",
+        "@typescript-eslint/eslint-plugin": "^5.59.7"
+    }
+}
